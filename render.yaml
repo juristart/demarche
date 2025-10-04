@@ -1,0 +1,29 @@
+
+# Render blueprint for Juristart scanner (cron job)
+services:
+  - type: cron
+    name: juristart-scanner
+    env: python
+    # Runs every day at 07:30 UTC (≈ 09:30 Europe/Paris during summer time)
+    schedule: "30 7 * * *"
+    buildCommand: ""
+    startCommand: "python juristart_prospection.py --days 1 --all-france --send"
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: INSEE_CLIENT_ID
+        sync: false
+      - key: INSEE_CLIENT_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_TO
+        sync: false
